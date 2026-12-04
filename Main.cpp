@@ -101,3 +101,48 @@ int main() {
   weight->setExit(SOUTH, mainHall);
 
   attendance->setExit(NORTH, mainHall);
+  //ITEMS
+  Item* textbook = new Item();
+  strcpy(textbook->name, "TEXTBOOK");
+
+  Item* shoes = new Item();
+  strcpy(shoes->name, "GYMSHOES");
+
+  Item* key = new Item();
+  strcpy(key->name, "MASTERKEY");
+
+  Item* coupon = new Item();
+  strcpy(coupon->name, "COUPON");
+
+  Item* robot = new Item();
+  strcpy(robot->name, "ROBOTPART");
+
+  Item* pass = new Item();
+  strcpy(pass->name, "HALLPASS");
+
+  Item* script = new Item();
+  strcpy(script->name, "SCRIPT");
+
+  Item* medal = new Item();
+  strcpy(medal->name, "MEDAL");
+  //ITEM PLACEMENT
+  history->addItem(textbook);
+  locker->addItem(shoes);
+  lounge->addItem(key);
+  coffee->addItem(coupon);
+  lab->addItem(robot);
+  office->addItem(pass);
+  backstage->addItem(script);
+  weight->addItem(medal);
+
+  //PLAYER STATE
+  vector<Item*> inventory;
+
+  Room* currentRoom = mainHall;
+
+  bool running = true;
+
+  char command[50];
+
+  //DISPLAY STARTING ROOM
+  currentRoom->displayRoom();
