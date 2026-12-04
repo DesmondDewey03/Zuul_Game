@@ -146,3 +146,167 @@ int main() {
 
   //DISPLAY STARTING ROOM
   currentRoom->displayRoom();
+
+  while (running) {
+
+    cout << endl;
+    cout << "Command: ";
+    cin >> command;
+
+    if (strcmp(command, "NORTH") == 0) {
+
+      Room* nextRoom =
+	currentRoom->getExit(NORTH);
+
+      if (nextRoom != NULL) {
+
+        currentRoom = nextRoom;
+        currentRoom->displayRoom();
+      }
+    }
+    if (strcmp(command, "EAST") == 0) {
+
+      Room* nextRoom =
+	currentRoom->getExit(EAST);
+
+      if (nextRoom != NULL) {
+
+        currentRoom = nextRoom;
+        currentRoom->displayRoom();
+      }
+    }
+    if (strcmp(command, "WEST") == 0) {
+
+      Room* nextRoom =
+	currentRoom->getExit(WEST);
+
+      if (nextRoom != NULL) {
+
+        currentRoom = nextRoom;
+        currentRoom->displayRoom();
+      }
+    }
+    if (strcmp(command, "SOUTH") == 0) {
+
+      Room* nextRoom =
+	currentRoom->getExit(SOUTH);
+
+      if (nextRoom != NULL) {
+
+        currentRoom = nextRoom;
+        currentRoom->displayRoom();
+      }
+    }
+    if (strcmp(command, "DROP") == 0) {
+
+      char itemName[50];
+
+      cout << "Item? ";
+      cin >> itemName;
+
+      vector<Item*>::iterator it;
+
+      for (it = inventory.begin();
+	   it != inventory.end();
+	   ++it) {
+
+	if (strcmp((*it)->name,
+		   itemName) == 0) {
+
+	  currentRoom->addItem(*it);
+
+	  inventory.erase(it);
+
+	  cout << "Dropped." << endl;
+
+	  return 0;
+	}
+      }
+    }
+
+
+
+    if (strcmp(command, "TAKE") == 0) {
+
+      char itemName[50];
+
+      cout << "Item? ";
+      cin >> itemName;
+
+      vector<Item*>& items =
+	currentRoom->getItems();
+
+      vector<Item*>::iterator it;
+
+      for (it = items.begin();
+	   it != items.end();
+	   ++it) {
+
+	if (strcmp((*it)->name,
+		   itemName) == 0) {
+
+	  inventory.push_back(*it);
+
+	  currentRoom->removeItem(*it);
+
+	  cout << "Taken." << endl;
+
+	  it = items.end();
+	}
+      }
+    }
+
+
+
+    cout << "Inventory:" << endl;
+
+    for (unsigned int i = 0;
+	 i < inventory.size();
+	 i++) {
+
+      cout << inventory[i]->name
+	   << endl;
+    }
+
+    if (currentRoom == attendance &&
+	inventory.size() == 8) {
+
+      cout << endl;
+      cout << "You escaped Sunset High!"
+	   << endl;
+
+      running = false;
+    }
+
+  }
+
+
+  //CLEANUP
+
+  delete textbook;
+  delete shoes;
+  delete key;
+  delete coupon;
+  delete robot;
+  delete pass;
+  delete script;
+  delete medal;
+
+  delete history;
+  delete hall2;
+  delete locker;
+  delete cafeteria;
+  delete lounge;
+  delete backstage;
+  delete hall1;
+  delete coffee;
+  delete lab;
+  delete office;
+  delete theatre;
+  delete mainHall;
+  delete gym;
+  delete weight;
+  delete attendance;
+
+  return 0;
+}
