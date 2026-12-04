@@ -13,8 +13,8 @@ using namespace std;
 
 // Room class used for every room in the game
 class Room {
- private:
-  char description[250];
+ public:
+  char description[1500];
 
   // Stores exits using directions as keys
   map<int, Room*> exits;
